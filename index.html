@@ -1,22 +1,89 @@
 <!DOCTYPE html>
-<html>
+<html lang="ru">
 <head>
-    <title>Мой кокосовый сайт</title>
-    <meta charset="utf-8">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Привет, я Кокос!</title>
+    <style>
+        /* Коричневый фон и общий стиль */
+        body {
+            background-color: #4a2e1b; /* Теплый коричневый фон */
+            color: #f4e8d5; /* Светло-кремовый цвет текста, чтобы глаза не уставали */
+            font-family: 'Trebuchet MS', Arial, sans-serif;
+            text-align: center;
+            margin: 0;
+            padding: 40px 20px;
+            line-height: 1.6;
+        }
+
+        /* Красивая рамка для текста */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: rgba(0, 0, 0, 0.25); /* Легкое затемнение по центру */
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+        }
+
+        h1 {
+            color: #ffcc00; /* Желтый заголовок, как кокосовая стружка */
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        p {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+
+        /* Стиль для картинок */
+        .coconut-gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .coconut-gallery img {
+            width: 250px;
+            height: 250px;
+            object-fit: cover; /* Картинки будут ровными квадратами */
+            border-radius: 15px;
+            border: 3px solid #8b5a2b; /* Коричневая рамочка */
+            box-shadow: 0 8px 16px rgba(0,0,0,0.5);
+            transition: transform 0.3s; /* Плавная анимация */
+        }
+
+        .coconut-gallery img:hover {
+            transform: scale(1.05); /* Картинка чуть увеличивается при наведении */
+        }
+    </style>
 </head>
-<body style="background-color: #2b1d0e; color: white; font-family: Arial; text-align: center; margin-top: 100px;">
-<strong><strong><!DOCTYPE html>
-<html>
-<head>
-    <title>Мой кокосовый сайт</title>
-    <meta charset="utf-8">
-</head>
-<body style="background-color: #2b1d0e; color: white; font-family: Arial; text-align: center; margin-top: 100px;">
-    <h1>🥥 Привет! Это мой кокосовый сайт!</h1>
-    <p>Он уже работает в интернете.</p>
-    <p>А все потому, что я добавил файл index.html.</p> 
-</body>
-</html>
-</strong></strong>
+<body>
+
+    <div class="container">
+        <!-- Заголовок -->
+        <h1>🥥 Привет, я Кокос!</h1>
+        
+        <!-- Текст -->
+        <p>Я родился на далеком тропическом острове, где всегда светит солнце, а океан шумит у самых корней моей пальмы.</p>
+        
+        <p>Люди часто думают, что я орех, но на самом деле я — костянка (как персик или вишня). Я очень полезный: внутри меня плещется вкусная и стерильная кокосовая вода, а под моей твердой скорлупой прячется нежная белая мякоть.</p>
+        
+        <p>Из меня делают масло, стружку для пирожных, а мою скорлупу используют для изготовления сувениров и даже активированного угля. А еще я отлично умею летать, если упаду с пальмы прямо в океан, и путешествую по волнам, пока меня не выбросит на новый берег!</p>
+        
+        <p>Посмотрите, как красиво на моей родине:</p>
+
+        <!-- Галерея с картинками -->
+        <div class="coconut-gallery">
+            <img src="https://images.unsplash.com/photo-1580984969071-a8da563f6b4c?q=80&w=500&auto=format&fit=crop" alt="Кокос на песке">
+            <img src="https://images.unsplash.com/photo-1550258987-190a2d41a8ba?q=80&w=500&auto=format&fit=crop" alt="Открытый кокос">
+            <img src="https://images.unsplash.com/photo-1596363505729-4190a9506133?q=80&w=500&auto=format&fit=crop" alt="Пляж с кокосами">
+        </div>
+    </div>
+
 </body>
 </html>
