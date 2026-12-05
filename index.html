@@ -92,3 +92,97 @@ themeBtn.addEventListener('click', () => {
     document.documentElement.style.setProperty('--bg-color', themes[currentTheme].bg);
     document.documentElement.style.setProperty('--text-color', themes[currentTheme].text);
 });
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Кокос</title>
+<style>
+:root {
+    --bg-color: #4a2e1b;
+    --text-color: #f4e8d5;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin: 0;
+    padding: 20px;
+    line-height: 1.6;
+    transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+.box {max-width: 800px; margin: 0 auto; background: rgba(0,0,0,.3); padding: 20px 30px; border-radius: 15px;}
+h1 {color: #fc0; font-size: 2.2rem; margin-bottom: 20px;}
+p {font-size: 1.1rem; margin-bottom: 15px;}
+.counter {font-size: 1.5rem; margin: 30px 0 20px; color: #fc0; font-weight: bold;}
+button {background: #fc0; color: #4a2e1b; border: none; padding: 15px 30px; font-size: 1.2rem; font-weight: bold; border-radius: 50px; cursor: pointer; box-shadow: 0 6px 0 #b38f00; transition: .1s; margin: 10px;}
+button:active {box-shadow: 0 2px 0 #b38f00; transform: translateY(4px);}
+img {width: 200px; height: 200px; object-fit: cover; border-radius: 10px; border: 3px solid #8b5a2b; margin: 10px; transition: .3s; cursor: pointer;}
+img:hover {transform: scale(1.1); border-color: #fc0;}
+.gallery {display: flex; flex-wrap: wrap; justify-content: center;}
+
+.theme-btn {
+    position: fixed; top: 20px; right: 20px; background: rgba(255, 255, 255, 0.2); color: white; border: 2px solid white; padding: 10px 15px; border-radius: 20px; cursor: pointer; font-size: 1rem; font-weight: bold; backdrop-filter: blur(5px); transition: 0.3s; z-index: 100;
+}
+.theme-btn:hover {background: rgba(255, 255, 255, 0.4);}
+</style>
+</head>
+<body>
+
+<button class="theme-btn" id="theme-toggle">🎨 Сменить цвет</button>
+
+<div class="box">
+<h1>🥥 Привет, я Кокос!</h1>
+
+<p>Я живу на тропическом острове, где всегда светит яркое солнце, а теплый океан шумит у самых корней моей высокой пальмы. Легкий морской бриз постоянно качает меня на ветру.</p>
+
+<p>Вокруг меня прозрачная бирюзовая вода и белый песок. Иногда я падаю в океан и отправляюсь в долгое путешествие по волнам. 🌊</p>
+
+<div class="counter">Всего кликов: <span id="count">0</span></div>
+<button id="btn">Скормить кокос 🥥</button>
+
+<p>Посмотри, как красиво на моей родине:</p>
+<div class="gallery">
+<img src="https://images.unsplash.com/photo-1580984969071-a8da563f6b4c?w=500&q=80" alt="Кокос">
+<img src="https://images.unsplash.com/photo-1550258987-190a2d41a8ba?w=500&q=80" alt="Вода">
+<img src="https://images.unsplash.com/photo-1596363505729-4190a9506133?w=500&q=80" alt="Пляж">
+</div>
+</div>
+
+<script>
+// --- НОВЫЙ СЧЕТЧИК ---
+const countEl = document.getElementById('count');
+const btn = document.getElementById('btn');
+
+let clicks = localStorage.getItem('coconutClicks') ? parseInt(localStorage.getItem('coconutClicks')) : 0;
+countEl.innerText = clicks;
+
+btn.addEventListener('click', () => {
+    clicks++;
+    countEl.innerText = clicks;
+    localStorage.setItem('coconutClicks', clicks);
+});
+
+// --- СКРИПТ ДЛЯ СМЕНЫ ТЕМЫ ---
+const themeBtn = document.getElementById('theme-toggle');
+let currentTheme = 0;
+const themes = [
+    { bg: '#4a2e1b', text: '#f4e8d5' }, // Коричневый
+    { bg: '#006994', text: '#e0f7fa' }, // Океан
+    { bg: '#ff7e67', text: '#ffffff' }, // Закат
+    { bg: '#2e7d32', text: '#e8f5e9' }  // Пальмы
+];
+
+themeBtn.addEventListener('click', () => {
+    currentTheme++;
+    if (currentTheme >= themes.length) currentTheme = 0;
+    document.documentElement.style.setProperty('--bg-color', themes[currentTheme].bg);
+    document.documentElement.style.setProperty('--text-color', themes[currentTheme].text);
+});
+</script>
+</body>
+</html>
