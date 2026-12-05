@@ -5,19 +5,60 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Кокос</title>
 <style>
-body{background-color:#4a2e1b;color:#f4e8d5;font-family:Arial,sans-serif;text-align:center;margin:0;padding:20px;line-height:1.6}
-.box{max-width:800px;margin:0 auto;background:rgba(0,0,0,.3);padding:20px 30px;border-radius:15px}
-h1{color:#fc0;font-size:2.2rem;margin-bottom:20px}
-.counter{font-size:1.5rem;margin:30px 0 20px;color:#fc0;font-weight:bold}
-button{background:#fc0;color:#4a2e1b;border:none;padding:15px 30px;font-size:1.2rem;font-weight:bold;border-radius:50px;cursor:pointer;box-shadow:0 6px 0 #b38f00;transition:.1s;margin-bottom:30px}
-button:active{box-shadow:0 2px 0 #b38f00;transform:translateY(4px)}
-img{width:200px;height:200px;object-fit:cover;border-radius:10px;border:3px solid #8b5a2b;margin:10px;transition:.3s}
-img:hover{transform:scale(1.1);border-color:#fc0}
-.gallery{display:flex;flex-wrap:wrap;justify-content:center}
-p{font-size:1.1rem;margin-bottom:15px}
+/* Переменные для цветов, чтобы их было легко менять */
+:root {
+    --bg-color: #4a2e1b; /* Коричневый по умолчанию */
+    --text-color: #f4e8d5;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin: 0;
+    padding: 20px;
+    line-height: 1.6;
+    transition: background-color 0.5s ease, color 0.5s ease; /* Плавный переход цвета */
+}
+
+.box {max-width: 800px; margin: 0 auto; background: rgba(0,0,0,.3); padding: 20px 30px; border-radius: 15px;}
+h1 {color: #fc0; font-size: 2.2rem; margin-bottom: 20px;}
+p {font-size: 1.1rem; margin-bottom: 15px;}
+.counter {font-size: 1.5rem; margin: 30px 0 20px; color: #fc0; font-weight: bold;}
+button {background: #fc0; color: #4a2e1b; border: none; padding: 15px 30px; font-size: 1.2rem; font-weight: bold; border-radius: 50px; cursor: pointer; box-shadow: 0 6px 0 #b38f00; transition: .1s; margin: 10px;}
+button:active {box-shadow: 0 2px 0 #b38f00; transform: translateY(4px);}
+img {width: 200px; height: 200px; object-fit: cover; border-radius: 10px; border: 3px solid #8b5a2b; margin: 10px; transition: .3s; cursor: pointer;}
+img:hover {transform: scale(1.1); border-color: #fc0;}
+.gallery {display: flex; flex-wrap: wrap; justify-content: center;}
+
+/* Стили для кнопки смены темы */
+.theme-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: 2px solid white;
+    padding: 10px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+    backdrop-filter: blur(5px); /* Красивое размытие фона */
+    transition: 0.3s;
+    z-index: 100;
+}
+.theme-btn:hover {
+    background: rgba(255, 255, 255, 0.4);
+}
 </style>
 </head>
 <body>
+
+<!-- Кнопка смены темы -->
+<button class="theme-btn" id="theme-toggle">🎨 Сменить цвет</button>
+
 <div class="box">
 <h1>🥥 Привет, я Кокос!</h1>
 
@@ -25,20 +66,19 @@ p{font-size:1.1rem;margin-bottom:15px}
 
 <p>Вокруг меня прозрачная бирюзовая вода и белый песок. Иногда я падаю в океан и отправляюсь в долгое путешествие по волнам. 🌊</p>
 
-<p>Меня несет через моря, пока течение не прибьет к новому берегу. Так я и странствую по свету, любуясь закатами и морскими просторами!</p>
-
 <div class="counter">Всего кликов: <span id="count">Загрузка...</span></div>
 <button id="btn">Скормить кокос 🥥</button>
 
-<p>Посмотри, как красиво на моей родине:</p>
+<p>Посмотри, как красиво на моей родине (нажми на картинку, чтобы увеличить):</p>
 <div class="gallery">
-<img src="https://images.pexels.com/photos/1071878/pexels-photo-1071878.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Кокос">
-<img src="https://images.pexels.com/photos/1093038/pexels-photo-1093038.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Вода">
-<img src="https://images.pexels.com/photos/4068322/pexels-photo-4068322.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Пляж">
+<img src="https://images.pexels.com/photos/1071878/pexels-photo-1071878.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Кокос" onclick="window.open(this.src)">
+<img src="https://images.pexels.com/photos/1093038/pexels-photo-1093038.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Вода" onclick="window.open(this.src)">
+<img src="https://images.pexels.com/photos/4068322/pexels-photo-4068322.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Пляж" onclick="window.open(this.src)">
 </div>
 </div>
 
 <script>
+// --- СКРИПТ ДЛЯ СЧЕТЧИКА ---
 const counterUrl = 'https://api.countapi.xyz/hit/coconut-site-sergey-2024/visits';
 const countEl = document.getElementById('count');
 const btn = document.getElementById('btn');
@@ -52,7 +92,6 @@ async function updateCount() {
         countEl.innerText = "Пока нет";
     }
 }
-
 btn.addEventListener('click', updateCount);
 
 window.onload = async () => {
@@ -64,6 +103,28 @@ window.onload = async () => {
         countEl.innerText = "Пока нет";
     }
 };
+
+// --- СКРИПТ ДЛЯ СМЕНЫ ТЕМЫ ---
+    const themeBtn = document.getElementById('theme-toggle');
+let currentTheme = 0;
+
+// Список тем: 1. Коричневый (песок), 2. Морская волна, 3. Закат
+const themes = [
+    { bg: '#4a2e1b', text: '#f4e8d5' }, // Коричневый
+    { bg: '#006994', text: '#e0f7fa' }, // Глубокий синий (океан)
+    { bg: '#ff7e67', text: '#ffffff' }, // Оранжевый (закат)
+    { bg: '#2e7d32', text: '#e8f5e9' }  // Зеленый (пальмы)
+];
+
+themeBtn.addEventListener('click', () => {
+    currentTheme++;
+    if (currentTheme >= themes.length) {
+        currentTheme = 0;
+    }
+    // Применяем новые цвета к переменным
+    document.documentElement.style.setProperty('--bg-color', themes[currentTheme].bg);
+    document.documentElement.style.setProperty('--text-color', themes[currentTheme].text);
+});
 </script>
 </body>
 </html>
