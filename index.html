@@ -1,174 +1,69 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Привет, я Кокос!</title>
-    <style>
-        body {
-            background-color: #4a2e1b;
-            color: #f4e8d5;
-            font-family: 'Trebuchet MS', Arial, sans-serif;
-            text-align: center;
-            margin: 0;
-            padding: 40px 20px;
-            line-height: 1.6;
-        }
-
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-            background-color: rgba(0, 0, 0, 0.25);
-            padding: 30px;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
-        }
-
-        h1 {
-            color: #ffcc00;
-            font-size: 2.5rem;
-            margin-bottom: 20px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
-        }
-
-        p {
-            font-size: 1.2rem;
-            margin-bottom: 15px;
-        }
-
-        /* Стили для кнопки и счетчика */
-        .clicker-section {
-            margin: 40px 0;
-            padding: 20px;
-            background-color: rgba(255, 204, 0, 0.1); /* Легкий желтый фон */
-            border-radius: 15px;
-            border: 2px dashed #ffcc00;
-        }
-
-        .counter {
-            font-size: 1.5rem;
-            margin-bottom: 20px;
-            font-weight: bold;
-            color: #ffcc00;
-        }
-
-        .click-btn {
-            background-color: #ffcc00;
-            color: #4a2e1b;
-            border: none;
-            padding: 15px 30px;
-            font-size: 1.5rem;
-            font-weight: bold;
-            border-radius: 50px;
-            cursor: pointer;
-            box-shadow: 0 6px 0 #b38f00; /* Объемная кнопка */
-            transition: 0.1s;
-            font-family: 'Trebuchet MS', Arial, sans-serif;
-        }
-
-        .click-btn:active {
-            box-shadow: 0 2px 0 #b38f00;
-            transform: translateY(4px); /* Кнопка нажимается вниз */
-        }
-
-        /* Сетка для картинок */
-        .gallery {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 20px;
-            margin-top: 30px;
-        }
-
-        .gallery img {
-            width: 250px;
-            height: 250px;
-            object-fit: cover;
-            border-radius: 15px;
-            border: 3px solid #8b5a2b;
-            box-shadow: 0 8px 16px rgba(0,0,0,0.5);
-            transition: transform 0.3s;
-        }
-
-        .gallery img:hover {
-            transform: scale(1.1);
-            border-color: #ffcc00;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Кокос</title>
+<style>
+body{background-color:#4a2e1b;color:#f4e8d5;font-family:Arial,sans-serif;text-align:center;margin:0;padding:20px}
+.box{max-width:800px;margin:0 auto;background:rgba(0,0,0,.3);padding:20px;border-radius:15px}
+h1{color:#fc0;font-size:2rem}
+.counter{font-size:1.5rem;margin:20px 0;color:#fc0;font-weight:bold}
+button{background:#fc0;color:#4a2e1b;border:none;padding:15px 30px;font-size:1.2rem;font-weight:bold;border-radius:50px;cursor:pointer;box-shadow:0 6px 0 #b38f00;transition:.1s}
+button:active{box-shadow:0 2px 0 #b38f00;transform:translateY(4px)}
+img{width:200px;height:200px;object-fit:cover;border-radius:10px;border:3px solid #8b5a2b;margin:10px;transition:.3s}
+img:hover{transform:scale(1.1);border-color:#fc0}
+.gallery{display:flex;flex-wrap:wrap;justify-content:center}
+</style>
 </head>
 <body>
+<div class="box">
+<h1>🥥 Привет, я Кокос!</h1>
+<p>Я родился на тропическом острове. Люди думают, что я орех, но я — костянка. Из меня делают масло и стружку!</p>
 
-    <div class="container">
-        <h1>🥥 Привет, я Кокос!</h1>
-        
-        <p>Я родился на далеком тропическом острове, где всегда светит солнце, а океан шумит у самых корней моей пальмы. Люди часто думают, что я орех, но на самом деле я — костянка.</p>
-        
-        <p>Из меня делают масло, стружку для пирожных, а мою скорлупу используют для сувениров. Я очень полезный!</p>
+<div class="counter">Всего кликов: <span id="count">Загрузка...</span></div>
+<button id="btn">Скормить кокос 🥥</button>
 
-        <!-- Блок с кнопкой -->
-        <div class="clicker-section">
-            <div class="counter">Всего кликов: <span id="click-count">Загрузка...</span></div>
-            <button class="click-btn" id="coconut-btn">Скормить кокос 🥥</button>
-        </div>
+<p>Посмотри, как красиво на моей родине:</p>
+<div class="gallery">
+<img src="https://images.pexels.com/photos/1071878/pexels-photo-1071878.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Кокос">
+<img src="https://images.pexels.com/photos/1093038/pexels-photo-1093038.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Вода">
+<img src="https://images.pexels.com/photos/4068322/pexels-photo-4068322.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Пляж">
+</div>
+</div>
 
-        <p>А теперь посмотрите, как красиво на моей родине:</p>
+<script>
+// Используем новый сервис для счётчика
+const counterUrl = 'https://api.countapi.xyz/hit/coconut-site-sergey-2024/visits';
+const countEl = document.getElementById('count');
+const btn = document.getElementById('btn');
 
-        <!-- Сетка с тремя картинками -->
-        <div class="gallery">
-            <img src="https://images.pexels.com/photos/1071878/pexels-photo-1071878.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Кокос на песке">
-            <img src="https://images.pexels.com/photos/1093038/pexels-photo-1093038.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Кокос в воде">
-            <img src="https://images.pexels.com/photos/4068322/pexels-photo-4068322.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Пляж с пальмами">
-        </div>
-    </div>
+// Функция для получения и обновления счётчика
+async function updateCount() {
+    try {
+        // Делаем запрос, который просто прибавляет 1 и возвращает новое значение
+        const response = await fetch(counterUrl);
+        const data = await response.json();
+        countEl.innerText = data.value;
+    } catch (error) {
+        countEl.innerText = "Пока нет";
+    }
+}
 
-    <!-- Скрипт для работы кнопки -->
-    <script>
-     // Уникальное имя для нашего счетчика (чтобы он не смешивался с другими)
-        const counterName = 'coconut_clicks_sergey_2024';
-        const countElement = document.getElementById('click-count');
-        const btnElement = document.getElementById('coconut-btn');
+// При клике на кнопку просто вызываем функцию
+btn.addEventListener('click', updateCount);
 
-        // Функция для получения текущего количества кликов
-        async function getCount() {
-            try {
-                // Используем бесплатный сервис для хранения счетчиков
-                const response = await fetch(`https://api.counterapi.dev/v1/${counterName}/up`);
-                const data = await response.json();
-                // Если счетчика нет, он создаст его с 1 кликом (первый зашедший)
-                countElement.innerText = data.count;
-            } catch (error) {
-                countElement.innerText = "Ошибка сети";
-            }
-        }
-
-        // Функция, которая срабатывает при нажатии кнопки
-        async function clickButton() {
-            // Визуальный эффект (кнопка нажимается)
-            btnElement.style.transform = "translateY(4px)";
-            btnElement.style.boxShadow = "0 2px 0 #b38f00";
-            
-            setTimeout(() => {
-                btnElement.style.transform = "translateY(0)";
-                btnElement.style.boxShadow = "0 6px 0 #b38f00";
-            }, 100);
-
-            try {
-                // Отправляем клик на сервер
-                const response = await fetch(`https://api.counterapi.dev/v1/${counterName}/up`);
-                const data = await response.json();
-                // Обновляем цифру на экране
-                countElement.innerText = data.count;
-            } catch (error) {
-                console.log("Не удалось сохранить клик");
-            }
-        }
-
-        // При загрузке страницы сразу показываем счетчик
-        getCount();
-
-        // Привязываем клик к кнопке
-        btnElement.addEventListener('click', clickButton);
-    </script>
-
+// При загрузке страницы тоже показываем текущее значение (но не прибавляем)
+window.onload = async () => {
+    try {
+        // Запрос только для чтения (без /hit)
+        const response = await fetch('https://api.countapi.xyz/get/coconut-site-sergey-2024/visits');
+        const data = await response.json();
+        countEl.innerText = data.value;
+    } catch (error) {
+        countEl.innerText = "Пока нет";
+    }
+};
+</script>
 </body>
-</html>   
+</html>
