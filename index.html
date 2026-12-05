@@ -7,27 +7,28 @@
     <style>
         /* Коричневый фон и общий стиль */
         body {
-            background-color: #4a2e1b; /* Теплый коричневый фон */
-            color: #f4e8d5; /* Светло-кремовый цвет текста, чтобы глаза не уставали */
+            background-color: #4a2e1b;
+            color: #f4e8d5;
             font-family: 'Trebuchet MS', Arial, sans-serif;
             text-align: center;
             margin: 0;
             padding: 40px 20px;
             line-height: 1.6;
+            overflow-x: hidden; /* Убираем горизонтальную прокрутку страницы */
         }
 
         /* Красивая рамка для текста */
         .container {
             max-width: 800px;
             margin: 0 auto;
-            background-color: rgba(0, 0, 0, 0.25); /* Легкое затемнение по центру */
+            background-color: rgba(0, 0, 0, 0.25);
             padding: 30px;
             border-radius: 20px;
             box-shadow: 0 10px 30px rgba(0,0,0,0.4);
         }
 
         h1 {
-            color: #ffcc00; /* Желтый заголовок, как кокосовая стружка */
+            color: #ffcc00;
             font-size: 2.5rem;
             margin-bottom: 20px;
             text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
@@ -38,52 +39,68 @@
             margin-bottom: 15px;
         }
 
-        /* Стиль для картинок */
-        .coconut-gallery {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 15px;
+        /* --- СТИЛИ ДЛЯ КАРУСЕЛИ --- */
+        .carousel-wrapper {
+            width: 100%;
+            overflow: hidden; /* Прячем всё, что вылезает за края */
             margin-top: 30px;
+            position: relative;
+            /* Делаем плавное затухание по краям */
+            mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+            -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
         }
 
-        .coconut-gallery img {
+        .carousel-track {
+            display: flex;
+            gap: 15px; /* Расстояние между картинками */
+            width: max-content;
+            /* Анимация: 20 секунд, линейно, бесконечно */
+            animation: scroll 20s linear infinite;
+        }
+
+        /* Пауза при наведении мышки на карусель */
+        .carousel-track:hover {
+            animation-play-state: paused;
+        }
+
+        .carousel-track img {
             width: 250px;
             height: 250px;
-            object-fit: cover; /* Картинки будут ровными квадратами */
+            object-fit: cover;
             border-radius: 15px;
-            border: 3px solid #8b5a2b; /* Коричневая рамочка */
+            border: 3px solid #8b5a2b;
             box-shadow: 0 8px 16px rgba(0,0,0,0.5);
-            transition: transform 0.3s; /* Плавная анимация */
+            transition: transform 0.3s;
         }
 
-        .coconut-gallery img:hover {
-            transform: scale(1.05); /* Картинка чуть увеличивается при наведении */
+        .carousel-track img:hover {
+            transform: scale(1.05);
+            border-color: #ffcc00; /* Подсветка рамки при наведении */
+        }
+
+        /* Сама анимация движения */
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(-50% - 7.5px)); } /* Сдвигаем ровно на половину */
         }
     </style>
 </head>
 <body>
 
     <div class="container">
-        <!-- Заголовок -->
         <h1>🥥 Привет, я Кокос!</h1>
         
-        <!-- Текст -->
         <p>Я родился на далеком тропическом острове, где всегда светит солнце, а океан шумит у самых корней моей пальмы.</p>
         
         <p>Люди часто думают, что я орех, но на самом деле я — костянка (как персик или вишня). Я очень полезный: внутри меня плещется вкусная и стерильная кокосовая вода, а под моей твердой скорлупой прячется нежная белая мякоть.</p>
         
         <p>Из меня делают масло, стружку для пирожных, а мою скорлупу используют для изготовления сувениров и даже активированного угля. А еще я отлично умею летать, если упаду с пальмы прямо в океан, и путешествую по волнам, пока меня не выбросит на новый берег!</p>
         
-        <p>Посмотрите, как красиво на моей родине:</p>
+        <p>Посмотрите, как красиво на моей родине (наведите мышку, чтобы остановить):</p>
 
-        <!-- Галерея с картинками -->
-        <div class="coconut-gallery">
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSzMRFjRqz3Dg1jgfI3gPF3OWsfsQjW5B1UIN9QE4JdZTM0DavRMv7Pji0&s=10" alt="Кокос на песке">
-            <img src="https://moya-planeta.ru/upload/images/xl/ac/7b/ac7be966ed324820835e57f11792473e3430c6da.jpg"_5j03LqYAxUpR_EDHQdXBz8QtKgLegQIHRAB&biw=1920&bih=919&dpr=1#ip=1&sv=CAMSUxoyKhBlLWFhV1F5RTFwQUxXMXNNMg5hYVdReUUxcEFMVzFzTToOQ0o0dGpYMks4dW1yY00gBCoXCgFzEhBlLWFhV1F5RTFwQUxXMXNNGAEwAVACGAcgk9i6ggpKCBACGAEgAigB" alt="Открытый кокос">
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTRLK8NGg4xub6YbQuBVTQutbZEBd7N6uBmH1SglEK0R4uzXG2PSvqBzJ4&s=10">
-        </div>
-    </div>
-
-</body>
-</html>
+        <!-- Наша карусель -->
+        <div class="carousel-wrapper">
+            <div class="carousel-track">
+                <!-- Первый набор картинок -->
+                <img src="https://images.pexels.com/photos/1071878/pexels-photo-1071878.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Кокос на песке">
+                <img src="https://images.pexels.com/photos/1093038/pexels-photo-1093038.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Кокос в воде">
