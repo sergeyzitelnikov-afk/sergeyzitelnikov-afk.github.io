@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Привет, я Кокос!</title>
     <style>
-        /* Тот самый коричневый фон */
         body {
             background-color: #4a2e1b;
             color: #f4e8d5;
@@ -17,7 +16,7 @@
         }
 
         .container {
-            max-width: 900px; /* Сделал чуть шире, чтобы трем картинкам было просторно */
+            max-width: 900px;
             margin: 0 auto;
             background-color: rgba(0, 0, 0, 0.25);
             padding: 30px;
@@ -37,6 +36,41 @@
             margin-bottom: 15px;
         }
 
+        /* Стили для кнопки и счетчика */
+        .clicker-section {
+            margin: 40px 0;
+            padding: 20px;
+            background-color: rgba(255, 204, 0, 0.1); /* Легкий желтый фон */
+            border-radius: 15px;
+            border: 2px dashed #ffcc00;
+        }
+
+        .counter {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            font-weight: bold;
+            color: #ffcc00;
+        }
+
+        .click-btn {
+            background-color: #ffcc00;
+            color: #4a2e1b;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 6px 0 #b38f00; /* Объемная кнопка */
+            transition: 0.1s;
+            font-family: 'Trebuchet MS', Arial, sans-serif;
+        }
+
+        .click-btn:active {
+            box-shadow: 0 2px 0 #b38f00;
+            transform: translateY(4px); /* Кнопка нажимается вниз */
+        }
+
         /* Сетка для картинок */
         .gallery {
             display: flex;
@@ -47,18 +81,18 @@
         }
 
         .gallery img {
-            width: 250px; /* Уменьшил размер, чтобы 3 влезали в ряд */
+            width: 250px;
             height: 250px;
             object-fit: cover;
             border-radius: 15px;
             border: 3px solid #8b5a2b;
             box-shadow: 0 8px 16px rgba(0,0,0,0.5);
-            transition: transform 0.3s; /* Плавная анимация */
+            transition: transform 0.3s;
         }
 
         .gallery img:hover {
-            transform: scale(1.1); /* Увеличение при наведении (сделал чуть заметнее) */
-            border-color: #ffcc00; /* Рамка становится желтой */
+            transform: scale(1.1);
+            border-color: #ffcc00;
         }
     </style>
 </head>
@@ -67,13 +101,17 @@
     <div class="container">
         <h1>🥥 Привет, я Кокос!</h1>
         
-        <p>Я родился на далеком тропическом острове, где всегда светит солнце, а океан шумит у самых корней моей пальмы.</p>
+        <p>Я родился на далеком тропическом острове, где всегда светит солнце, а океан шумит у самых корней моей пальмы. Люди часто думают, что я орех, но на самом деле я — костянка.</p>
         
-        <p>Люди часто думают, что я орех, но на самом деле я — костянка (как персик или вишня). Я очень полезный: внутри меня плещется вкусная и стерильная кокосовая вода, а под моей твердой скорлупой прячется нежная белая мякоть.</p>
-        
-        <p>Из меня делают масло, стружку для пирожных, а мою скорлупу используют для изготовления сувениров и даже активированного угля.</p>
-        
-        <p>Посмотрите, как красиво на моей родине:</p>
+        <p>Из меня делают масло, стружку для пирожных, а мою скорлупу используют для сувениров. Я очень полезный!</p>
+
+        <!-- Блок с кнопкой -->
+        <div class="clicker-section">
+            <div class="counter">Всего кликов: <span id="click-count">Загрузка...</span></div>
+            <button class="click-btn" id="coconut-btn">Скормить кокос 🥥</button>
+        </div>
+
+        <p>А теперь посмотрите, как красиво на моей родине:</p>
 
         <!-- Сетка с тремя картинками -->
         <div class="gallery">
@@ -83,5 +121,54 @@
         </div>
     </div>
 
+    <!-- Скрипт для работы кнопки -->
+    <script>
+     // Уникальное имя для нашего счетчика (чтобы он не смешивался с другими)
+        const counterName = 'coconut_clicks_sergey_2024';
+        const countElement = document.getElementById('click-count');
+        const btnElement = document.getElementById('coconut-btn');
+
+        // Функция для получения текущего количества кликов
+        async function getCount() {
+            try {
+                // Используем бесплатный сервис для хранения счетчиков
+                const response = await fetch(`https://api.counterapi.dev/v1/${counterName}/up`);
+                const data = await response.json();
+                // Если счетчика нет, он создаст его с 1 кликом (первый зашедший)
+                countElement.innerText = data.count;
+            } catch (error) {
+                countElement.innerText = "Ошибка сети";
+            }
+        }
+
+        // Функция, которая срабатывает при нажатии кнопки
+        async function clickButton() {
+            // Визуальный эффект (кнопка нажимается)
+            btnElement.style.transform = "translateY(4px)";
+            btnElement.style.boxShadow = "0 2px 0 #b38f00";
+            
+            setTimeout(() => {
+                btnElement.style.transform = "translateY(0)";
+                btnElement.style.boxShadow = "0 6px 0 #b38f00";
+            }, 100);
+
+            try {
+                // Отправляем клик на сервер
+                const response = await fetch(`https://api.counterapi.dev/v1/${counterName}/up`);
+                const data = await response.json();
+                // Обновляем цифру на экране
+                countElement.innerText = data.count;
+            } catch (error) {
+                console.log("Не удалось сохранить клик");
+            }
+        }
+
+        // При загрузке страницы сразу показываем счетчик
+        getCount();
+
+        // Привязываем клик к кнопке
+        btnElement.addEventListener('click', clickButton);
+    </script>
+
 </body>
-</html>
+</html>   
