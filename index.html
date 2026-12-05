@@ -17,7 +17,7 @@
         }
 
         .container {
-            max-width: 800px;
+            max-width: 900px; /* Сделал чуть шире, чтобы трем картинкам было просторно */
             margin: 0 auto;
             background-color: rgba(0, 0, 0, 0.25);
             padding: 30px;
@@ -37,7 +37,7 @@
             margin-bottom: 15px;
         }
 
-        /* Сетка для картинок (вместо рулетки) */
+        /* Сетка для картинок */
         .gallery {
             display: flex;
             flex-wrap: wrap;
@@ -47,18 +47,18 @@
         }
 
         .gallery img {
-            width: 300px;
-            height: 300px;
+            width: 250px; /* Уменьшил размер, чтобы 3 влезали в ряд */
+            height: 250px;
             object-fit: cover;
             border-radius: 15px;
             border: 3px solid #8b5a2b;
             box-shadow: 0 8px 16px rgba(0,0,0,0.5);
-            transition: transform 0.3s;
+            transition: transform 0.3s; /* Плавная анимация */
         }
 
         .gallery img:hover {
-            transform: scale(1.05); /* Эффект при наведении */
-            border-color: #ffcc00;
+            transform: scale(1.1); /* Увеличение при наведении (сделал чуть заметнее) */
+            border-color: #ffcc00; /* Рамка становится желтой */
         }
     </style>
 </head>
@@ -75,12 +75,11 @@
         
         <p>Посмотрите, как красиво на моей родине:</p>
 
-        <!-- Сетка с картинками -->
+        <!-- Сетка с тремя картинками -->
         <div class="gallery">
             <img src="https://images.pexels.com/photos/1071878/pexels-photo-1071878.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Кокос на песке">
             <img src="https://images.pexels.com/photos/1093038/pexels-photo-1093038.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Кокос в воде">
             <img src="https://images.pexels.com/photos/4068322/pexels-photo-4068322.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Пляж с пальмами">
-            <img src="https://images.pexels.com/photos/5946081/pexels-photo-5946081.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Кокосы в руках">
         </div>
     </div>
 
