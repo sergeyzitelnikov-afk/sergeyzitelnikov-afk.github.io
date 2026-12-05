@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Привет, я Кокос!</title>
     <style>
-        /* Коричневый фон и общий стиль */
+        /* Тот самый коричневый фон */
         body {
             background-color: #4a2e1b;
             color: #f4e8d5;
@@ -14,10 +14,8 @@
             margin: 0;
             padding: 40px 20px;
             line-height: 1.6;
-            overflow-x: hidden; /* Убираем горизонтальную прокрутку страницы */
         }
 
-        /* Красивая рамка для текста */
         .container {
             max-width: 800px;
             margin: 0 auto;
@@ -39,33 +37,18 @@
             margin-bottom: 15px;
         }
 
-        /* --- СТИЛИ ДЛЯ КАРУСЕЛИ --- */
-        .carousel-wrapper {
-            width: 100%;
-            overflow: hidden; /* Прячем всё, что вылезает за края */
-            margin-top: 30px;
-            position: relative;
-            /* Делаем плавное затухание по краям */
-            mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
-            -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
-        }
-
-        .carousel-track {
+        /* Сетка для картинок (вместо рулетки) */
+        .gallery {
             display: flex;
-            gap: 15px; /* Расстояние между картинками */
-            width: max-content;
-            /* Анимация: 20 секунд, линейно, бесконечно */
-            animation: scroll 20s linear infinite;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
         }
 
-        /* Пауза при наведении мышки на карусель */
-        .carousel-track:hover {
-            animation-play-state: paused;
-        }
-
-        .carousel-track img {
-            width: 250px;
-            height: 250px;
+        .gallery img {
+            width: 300px;
+            height: 300px;
             object-fit: cover;
             border-radius: 15px;
             border: 3px solid #8b5a2b;
@@ -73,15 +56,9 @@
             transition: transform 0.3s;
         }
 
-        .carousel-track img:hover {
-            transform: scale(1.05);
-            border-color: #ffcc00; /* Подсветка рамки при наведении */
-        }
-
-        /* Сама анимация движения */
-        @keyframes scroll {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(calc(-50% - 7.5px)); } /* Сдвигаем ровно на половину */
+        .gallery img:hover {
+            transform: scale(1.05); /* Эффект при наведении */
+            border-color: #ffcc00;
         }
     </style>
 </head>
@@ -94,13 +71,18 @@
         
         <p>Люди часто думают, что я орех, но на самом деле я — костянка (как персик или вишня). Я очень полезный: внутри меня плещется вкусная и стерильная кокосовая вода, а под моей твердой скорлупой прячется нежная белая мякоть.</p>
         
-        <p>Из меня делают масло, стружку для пирожных, а мою скорлупу используют для изготовления сувениров и даже активированного угля. А еще я отлично умею летать, если упаду с пальмы прямо в океан, и путешествую по волнам, пока меня не выбросит на новый берег!</p>
+        <p>Из меня делают масло, стружку для пирожных, а мою скорлупу используют для изготовления сувениров и даже активированного угля.</p>
         
-        <p>Посмотрите, как красиво на моей родине (наведите мышку, чтобы остановить):</p>
+        <p>Посмотрите, как красиво на моей родине:</p>
 
-        <!-- Наша карусель -->
-        <div class="carousel-wrapper">
-            <div class="carousel-track">
-                <!-- Первый набор картинок -->
-                <img src="https://images.pexels.com/photos/1071878/pexels-photo-1071878.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Кокос на песке">
-                <img src="https://images.pexels.com/photos/1093038/pexels-photo-1093038.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Кокос в воде">
+        <!-- Сетка с картинками -->
+        <div class="gallery">
+            <img src="https://images.pexels.com/photos/1071878/pexels-photo-1071878.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Кокос на песке">
+            <img src="https://images.pexels.com/photos/1093038/pexels-photo-1093038.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Кокос в воде">
+            <img src="https://images.pexels.com/photos/4068322/pexels-photo-4068322.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Пляж с пальмами">
+            <img src="https://images.pexels.com/photos/5946081/pexels-photo-5946081.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Кокосы в руках">
+        </div>
+    </div>
+
+</body>
+</html>
