@@ -1,38 +1,49 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Кокос-Магнат: Построй Тропический Курорт</title>
+    <title>Кокос, Ананас и Виноград: Спасение Острова</title>
     <style>
-        body { background-color: #4a2e1b; color: #f4e8d5; font-family: Arial, sans-serif; text-align: center; margin: 0; padding: 20px; line-height: 1.5; transition: 0.4s; }
-        .box { max-width: 820px; margin: 0 auto; background: rgba(0, 0, 0, 0.35); padding: 20px 25px; border-radius: 15px; }
-        h1 { color: #fc0; font-size: 2rem; margin-bottom: 5px; }
-        h2 { color: #fc0; margin: 20px 0 10px; font-size: 1.4rem; }
-        .goal-bar { background: rgba(255, 204, 0, 0.15); border: 2px solid #fc0; border-radius: 12px; padding: 10px; margin: 15px 0; font-weight: bold; }
+        body { background-color: #4a2e1b; color: #f4e8d5; font-family: Arial, sans-serif; text-align: center; margin: 0; padding: 20px; line-height: 1.6; transition: 0.4s; }
+        .box { max-width: 820px; margin: 0 auto; background: rgba(0, 0, 0, 0.35); padding: 25px 30px; border-radius: 15px; }
+        h1 { color: #fc0; font-size: 2.1rem; margin-bottom: 15px; }
+        h2 { color: #fc0; margin: 25px 0 12px; font-size: 1.45rem; }
+        .story-box { background: rgba(255, 255, 255, 0.08); border-left: 4px solid #fc0; border-radius: 10px; padding: 15px 20px; margin-bottom: 20px; text-align: left; font-size: 1.05rem; }
+        .story-box p { margin: 8px 0; }
+        .goal-bar { background: rgba(255, 204, 0, 0.15); border: 2px solid #fc0; border-radius: 12px; padding: 12px; margin: 15px 0; font-weight: bold; font-size: 1.1rem; }
         .stats-row { display: flex; justify-content: space-around; flex-wrap: wrap; gap: 10px; background: rgba(255,255,255,0.1); padding: 12px; border-radius: 12px; font-size: 1.2rem; font-weight: bold; color: #fc0; }
-        .main-clicker { margin: 25px 0; }
+        .main-clicker { margin: 20px 0; }
         .big-coco { font-size: 5rem; background: none; border: none; cursor: pointer; transition: transform 0.1s; user-select: none; }
         .big-coco:active { transform: scale(0.85); }
         .shop-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; margin-top: 15px; }
         .shop-card { background: rgba(255, 255, 255, 0.1); padding: 15px; border-radius: 12px; width: 220px; display: flex; flex-direction: column; justify-content: space-between; }
-        .shop-card h3 { margin: 0 0 5px; color: #fc0; font-size: 1.1rem; }
-        .shop-card p { font-size: 0.9rem; margin: 0 0 12px; opacity: 0.9; }
+        .shop-card h3 { margin: 0 0 6px; color: #fc0; font-size: 1.1rem; }
+        .shop-card p { font-size: 0.92rem; margin: 0 0 12px; opacity: 0.95; }
         button.buy-btn { background: #fc0; color: #4a2e1b; border: none; padding: 10px 15px; font-size: 1rem; font-weight: bold; border-radius: 25px; cursor: pointer; box-shadow: 0 4px 0 #b38f00; }
         button.buy-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #b38f00; }
-        .theme-btn { position: fixed; top: 15px; right: 15px; background: rgba(255,255,255,0.2); color: white; border: 2px solid white; padding: 8px 14px; border-radius: 20px; cursor: pointer; font-weight: bold; }
+        .theme-btn { position: fixed; top: 15px; right: 15px; background: rgba(255,255,255,0.2); color: white; border: 2px solid white; padding: 8px 14px; border-radius: 20px; cursor: pointer; font-weight: bold; z-index: 100; }
         .gallery { display: flex; flex-wrap: wrap; justify-content: center; margin-top: 15px; }
-        img { width: 180px; height: 180px; object-fit: cover; border-radius: 10px; border: 3px solid #8b5a2b; margin: 8px; }
+        .hero-item { margin: 10px; max-width: 210px; }
+        .hero-item p { font-size: 0.95rem; margin-top: 6px; }
+        img { width: 190px; height: 190px; object-fit: cover; border-radius: 10px; border: 3px solid #8b5a2b; transition: 0.3s; }
+        img:hover { transform: scale(1.06); border-color: #fc0; }
     </style>
 </head>
-<body data-theme="0" data-bank="0" data-power="1" data-auto="0" data-c1="10" data-c2="25" data-c3="100" data-won="0">
+<body data-theme="0" data-bank="0" data-power="1" data-auto="0" data-c1="10" data-c2="25" data-won="0">
 
     <button class="theme-btn" onclick="var b=document.body;var t=(+b.dataset.theme+1)%4;b.dataset.theme=t;b.style.backgroundColor=['#4a2e1b','#006994','#2e7d32','#4a235a'][t];">🎨 Цвет</button>
 
     <div class="box">
-        <h1>🥥 Кокос-Магнат: Битва за Остров</h1>
-        <div class="goal-bar" id="goal-text">🎯 Главная цель: Накопи 500 монет и выкупи Остров у Пиратов! 🏴‍☠️</div>
+        <h1>🥥 Привет, я Кокос, а это мои друзья! 🍍🍇</h1>
+
+        <div class="story-box">
+            <p>🥥 <b>Кокос:</b> «Привет! Я живу на тёплом тропическом острове, где всегда светит яркое солнце, а бирюзовый океан шумит у самых корней моей высокой пальмы. Лёгкий морской бриз качает меня на ветру!»</p>
+            <p>🍍 <b>Ананас:</b> «А я расту прямо на золотом песке неподалёку! Я самый сладкий и колючий житель этого пляжа, и я помогаю Кокосу собирать солнечную энергию».</p>
+            <p>🍇 <b>Виноград:</b> «А я свисаю сочной гроздью с тропической лианы! Недавно к нашему берегу причалили жадные пираты и хотят забрать наш остров. Помоги нам накопить монет и выкупить наш дом!»</p>
+        </div>
+
+        <div class="goal-bar" id="goal-text">🎯 Главная цель: Накопи 500 монет и выкупи наш Остров у Пиратов! 🏴‍☠️</div>
 
         <div class="stats-row">
             <div>💰 Баланс: <span id="bank-el">0</span></div>
@@ -41,42 +52,51 @@
         </div>
 
         <div class="main-clicker">
-            <p>Кликай по Кокосу, чтобы собирать урожай и зарабатывать монеты!</p>
+            <p>Нажимай на Кокос, чтобы собирать урожай и монеты для спасения друзей!</p>
             <button class="big-coco" onclick="var b=document.body;var bank=+b.dataset.bank+(+b.dataset.power);b.dataset.bank=bank;document.getElementById('bank-el').innerText=bank;">🥥</button>
         </div>
 
-        <h2>🛒 Магазин улучшений (ускорь свой заработок!)</h2>
+        <h2>🛒 Помощь друзей (Ускорь сбор монет!)</h2>
         <div class="shop-grid">
             <div class="shop-card">
                 <div>
-                    <h3>🍍 Ананас-усилитель</h3>
-                    <p>Увеличивает силу каждого твоего клика на +2 монеты.</p>
+                    <h3>🍍 Сила Ананаса</h3>
+                    <p>Ананас делится сладостью и добавляет +2 монеты к каждому твоему клику.</p>
                 </div>
-                <button class="buy-btn" id="btn-1" onclick="var b=document.body;var cost=+b.dataset.c1;var bank=+b.dataset.bank;if(bank>=cost){bank-=cost;b.dataset.bank=bank;var p=+b.dataset.power+2;b.dataset.power=p;cost=Math.round(cost*1.6);b.dataset.c1=cost;document.getElementById('bank-el').innerText=bank;document.getElementById('power-el').innerText=p;this.innerText='Купить ('+cost+' 💰)';}else{alert('Не хватает '+(cost-bank)+' монет!');}">Купить (10 💰)</button>
+                <button class="buy-btn" onclick="var b=document.body;var cost=+b.dataset.c1;var bank=+b.dataset.bank;if(bank>=cost){bank-=cost;b.dataset.bank=bank;var p=+b.dataset.power+2;b.dataset.power=p;cost=Math.round(cost*1.6);b.dataset.c1=cost;document.getElementById('bank-el').innerText=bank;document.getElementById('power-el').innerText=p;this.innerText='Улучшить ('+cost+' 💰)';}else{alert('Не хватает '+(cost-bank)+' монет!');}">Улучшить (10 💰)</button>
             </div>
 
             <div class="shop-card">
                 <div>
-                    <h3>🍇 Виноградный Дрон</h3>
-                    <p>Сам собирает +3 монеты каждую секунду, пока ты отдыхаешь.</p>
+                    <h3>🍇 Помощь Винограда</h3>
+                    <p>Виноградная лоза сама собирает +3 монеты каждую секунду.</p>
                 </div>
-                <button class="buy-btn" id="btn-2" onclick="var b=document.body;var cost=+b.dataset.c2;var bank=+b.dataset.bank;if(bank>=cost){bank-=cost;b.dataset.bank=bank;var a=+b.dataset.auto+3;b.dataset.auto=a;cost=Math.round(cost*1.7);b.dataset.c2=cost;document.getElementById('bank-el').innerText=bank;document.getElementById('auto-el').innerText=a;this.innerText='Купить ('+cost+' 💰)';if(!b.dataset.timer){b.dataset.timer='1';setInterval(function(){var cur=+document.body.dataset.bank+(+document.body.dataset.auto);document.body.dataset.bank=cur;document.getElementById('bank-el').innerText=cur;},1000);}}else{alert('Не хватает '+(cost-bank)+' монет!');}">Купить (25 💰)</button>
+                <button class="buy-btn" onclick="var b=document.body;var cost=+b.dataset.c2;var bank=+b.dataset.bank;if(bank>=cost){bank-=cost;b.dataset.bank=bank;var a=+b.dataset.auto+3;b.dataset.auto=a;cost=Math.round(cost*1.7);b.dataset.c2=cost;document.getElementById('bank-el').innerText=bank;document.getElementById('auto-el').innerText=a;this.innerText='Улучшить ('+cost+' 💰)';if(!b.dataset.timer){b.dataset.timer='1';setInterval(function(){var cur=+document.body.dataset.bank+(+document.body.dataset.auto);document.body.dataset.bank=cur;document.getElementById('bank-el').innerText=cur;},1000);}}else{alert('Не хватает '+(cost-bank)+' монет!');}">Улучшить (25 💰)</button>
             </div>
 
             <div class="shop-card">
                 <div>
                     <h3>🏝️ Выкупить Остров</h3>
-                    <p>Финальная цель игры! Прогони пиратов и стань Королём Тропиков.</p>
+                    <p>Отдай 500 монет пиратам, чтобы освободить Кокоса, Ананаса и Виноград!</p>
                 </div>
-                <button class="buy-btn" onclick="var b=document.body;var bank=+b.dataset.bank;if(b.dataset.won==='1'){alert('Ты уже победил!');}else if(bank>=500){bank-=500;b.dataset.bank=bank;b.dataset.won='1';document.getElementById('bank-el').innerText=bank;document.getElementById('goal-text').innerText='🏆 ПОБЕДА! Остров твой! Пираты уплыли, а ты стал Королём Тропиков! 👑🌴';this.innerText='👑 Остров твой!';alert('Поздравляю! Ты прошёл игру и выкупил остров!');}else{alert('Нужно 500 монет! Осталось накопить: '+(500-bank));}">Выкупить (500 💰)</button>
+                <button class="buy-btn" onclick="var b=document.body;var bank=+b.dataset.bank;if(b.dataset.won==='1'){alert('Остров уже спасён!');}else if(bank>=500){bank-=500;b.dataset.bank=bank;b.dataset.won='1';document.getElementById('bank-el').innerText=bank;document.getElementById('goal-text').innerText='🏆 ПОБЕДА! Пираты уплыли, а Кокос, Ананас и Виноград снова свободны! 👑🌴';this.innerText='👑 Остров спасён!';alert('Ура! Ты спас остров и помог друзьям!');}else{alert('Нужно 500 монет! Осталось собрать: '+(500-bank));}">Выкупить (500 💰)</button>
             </div>
         </div>
 
-        <h2>📸 Галерея наших героев</h2>
+        <h2>📸 Познакомься с нами поближе</h2>
         <div class="gallery">
-            <img src="https://unsplash.com" alt="Кокос">
-            <img src="https://unsplash.com" alt="Ананас">
-            <img src="https://unsplash.com" alt="Виноград">
+            <div class="hero-item">
+                <img src="https://unsplash.com" alt="Кокос">
+                <p><b>Кокос</b> — главный мечтатель на высокой пальме у океана.</p>
+            </div>
+            <div class="hero-item">
+                <img src="https://unsplash.com" alt="Ананас">
+                <p><b>Ананас</b> — солнечный страж золотого пляжа.</p>
+            </div>
+            <div class="hero-item">
+                <img src="https://unsplash.com" alt="Виноград">
+                <p><b>Виноград</b> — щедрый друг с тропической лианы.</p>
+            </div>
         </div>
     </div>
 </body>
