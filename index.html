@@ -5,13 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Фруктовый остров: Кокос, Ананас и Виноград</title>
     <style>
-        :root {
-            --bg-color: #4a2e1b;
-            --text-color: #f4e8d5;
-        }
         body {
-            background-color: var(--bg-color);
-            color: var(--text-color);
+            background-color: #4a2e1b;
+            color: #f4e8d5;
             font-family: Arial, sans-serif;
             text-align: center;
             margin: 0;
@@ -26,20 +22,9 @@
             padding: 20px 30px;
             border-radius: 15px;
         }
-        h1 {
-            color: #fc0;
-            font-size: 2.2rem;
-            margin-bottom: 10px;
-        }
-        h2 {
-            color: #fc0;
-            margin-top: 25px;
-            margin-bottom: 15px;
-        }
-        p {
-            font-size: 1.1rem;
-            margin-bottom: 15px;
-        }
+        h1 { color: #fc0; font-size: 2.2rem; margin-bottom: 10px; }
+        h2 { color: #fc0; margin-top: 25px; margin-bottom: 15px; }
+        p { font-size: 1.1rem; margin-bottom: 15px; }
         .rank-badge {
             display: inline-block;
             background: rgba(255, 204, 0, 0.2);
@@ -63,10 +48,6 @@
             padding: 15px;
             border-radius: 12px;
             min-width: 200px;
-            transition: transform 0.2s;
-        }
-        .fruit-card:hover {
-            transform: translateY(-3px);
         }
         .counter {
             font-size: 1.3rem;
@@ -86,18 +67,10 @@
             box-shadow: 0 5px 0 #b38f00;
             transition: 0.1s;
         }
-        button.feed-btn:active, button.fact-btn:active, button.shop-btn:active:not(:disabled) {
+        button.feed-btn:active, button.fact-btn:active, button.shop-btn:active {
             box-shadow: 0 2px 0 #b38f00;
             transform: translateY(3px);
         }
-        button.shop-btn:disabled {
-            background: #777;
-            color: #ccc;
-            box-shadow: 0 5px 0 #444;
-            cursor: not-allowed;
-        }
-
-        /* --- БЛОК ФАКТОВ И ПОЖЕЛАНИЙ --- */
         .oracle-box {
             margin: 30px 0;
             padding: 20px;
@@ -115,8 +88,6 @@
             margin-bottom: 15px;
             color: #fff;
         }
-
-        /* --- ОБУСТРОЙСТВО ОСТРОВА --- */
         .island-section {
             margin: 30px 0;
             padding: 20px;
@@ -144,31 +115,8 @@
             border-radius: 12px;
             width: 210px;
         }
-        .shop-item h3 {
-            margin: 0 0 8px;
-            color: #fc0;
-            font-size: 1.15rem;
-        }
-        .shop-item p {
-            font-size: 0.95rem;
-            margin: 0 0 12px;
-        }
-
-        /* --- ВСПЛЫВАЮЩЕЕ +1 --- */
-        .float-plus {
-            position: fixed;
-            font-weight: bold;
-            font-size: 1.4rem;
-            color: #fc0;
-            pointer-events: none;
-            animation: floatUp 0.8s ease-out forwards;
-            z-index: 999;
-        }
-        @keyframes floatUp {
-            0% { opacity: 1; transform: translateY(0) scale(1); }
-            100% { opacity: 0; transform: translateY(-45px) scale(1.3); }
-        }
-
+        .shop-item h3 { margin: 0 0 8px; color: #fc0; font-size: 1.15rem; }
+        .shop-item p { font-size: 0.95rem; margin: 0 0 12px; }
         img {
             width: 200px;
             height: 200px;
@@ -179,15 +127,8 @@
             transition: 0.3s;
             cursor: pointer;
         }
-        img:hover {
-            transform: scale(1.1);
-            border-color: #fc0;
-        }
-        .gallery {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
+        img:hover { transform: scale(1.1); border-color: #fc0; }
+        .gallery { display: flex; flex-wrap: wrap; justify-content: center; }
         .theme-btn {
             position: fixed;
             top: 20px;
@@ -201,17 +142,21 @@
             font-size: 1rem;
             font-weight: bold;
             backdrop-filter: blur(5px);
-            transition: 0.3s;
             z-index: 100;
-        }
-        .theme-btn:hover {
-            background: rgba(255, 255, 255, 0.4);
         }
     </style>
 </head>
-<body>
+<body data-theme="0" data-total="0">
 
-    <button class="theme-btn" id="theme-toggle">🎨 Сменить цвет</button>
+    <button class="theme-btn" onclick="
+        var b = document.body;
+        var t = (parseInt(b.dataset.theme) + 1) % 5;
+        b.dataset.theme = t;
+        var bg = ['#4a2e1b', '#d4a017', '#4a235a', '#006994', '#2e7d32'];
+        var tx = ['#f4e8d5', '#2c1e05', '#f5eef8', '#e0f7fa', '#e8f5e9'];
+        b.style.backgroundColor = bg[t];
+        b.style.color = tx[t];
+    ">🎨 Сменить цвет</button>
 
     <div class="box">
         <h1>🥥 Привет, я Кокос, а это мои друзья! 🍍🍇</h1>
@@ -222,72 +167,79 @@
 
         <div class="counters-grid">
             <div class="fruit-card">
-                <div class="counter">Кокосы: <span id="count-coconut">0</span></div>
-                <button class="feed-btn" onclick="feedFruit('coconut', event)">Скормить кокос 🥥</button>
+                <div class="counter">Кокосы: <span id="c-coco">0</span></div>
+                <button class="feed-btn" onclick="
+                    var el = document.getElementById('c-coco');
+                    el.innerText = parseInt(el.innerText) + 1;
+                    var tot = document.getElementById('tot');
+                    var n = parseInt(tot.innerText) + 1;
+                    tot.innerText = n;
+                    var r = document.getElementById('island-rank');
+                    if (n >= 100) r.innerText = '👑 Король Тропиков';
+                    else if (n >= 40) r.innerText = '🌴 Хранитель Острова';
+                    else if (n >= 15) r.innerText = '🥥 Опытный Кокос';
+                ">Скормить кокос 🥥</button>
             </div>
             <div class="fruit-card">
-                <div class="counter">Ананасы: <span id="count-pineapple">0</span></div>
-                <button class="feed-btn" onclick="feedFruit('pineapple', event)">Скормить ананас 🍍</button>
+                <div class="counter">Ананасы: <span id="c-pine">0</span></div>
+                <button class="feed-btn" onclick="
+                    var el = document.getElementById('c-pine');
+                    el.innerText = parseInt(el.innerText) + 1;
+                    var tot = document.getElementById('tot');
+                    var n = parseInt(tot.innerText) + 1;
+                    tot.innerText = n;
+                    var r = document.getElementById('island-rank');
+                    if (n >= 100) r.innerText = '👑 Король Тропиков';
+                    else if (n >= 40) r.innerText = '🌴 Хранитель Острова';
+                    else if (n >= 15) r.innerText = '🥥 Опытный Кокос';
+                ">Скормить ананас 🍍</button>
             </div>
             <div class="fruit-card">
-                <div class="counter">Виноград: <span id="count-grapes">0</span></div>
-                <button class="feed-btn" onclick="feedFruit('grapes', event)">Скормить виноград 🍇</button>
+                <div class="counter">Виноград: <span id="c-grape">0</span></div>
+                <button class="feed-btn" onclick="
+                    var el = document.getElementById('c-grape');
+                    el.innerText = parseInt(el.innerText) + 1;
+                    var tot = document.getElementById('tot');
+                    var n = parseInt(tot.innerText) + 1;
+                    tot.innerText = n;
+                    var r = document.getElementById('island-rank');
+                    if (n >= 100) r.innerText = '👑 Король Тропиков';
+                    else if (n >= 40) r.innerText = '🌴 Хранитель Острова';
+                    else if (n >= 15) r.innerText = '🥥 Опытный Кокос';
+                ">Скормить виноград 🍇</button>
             </div>
         </div>
 
-        <!-- МУДРОСТЬ ОСТРОВА -->
         <div class="oracle-box">
             <h2>🔮 Секрет от Кокоса и друзей</h2>
             <div class="fact-text" id="fact-display">Нажми на кнопку ниже, чтобы узнать интересный факт или получить тропическое предсказание!</div>
-            <button class="fact-btn" onclick="showRandomFact()">💬 Узнать секрет</button>
+            <button class="fact-btn" onclick="
+                var f = [
+                    '🥥 Кокос умеет плавать по океану месяцами и прорастать на новых островах!',
+                    '🍍 Ананас растет не на пальме, а на невысоком колючем кусте прямо из земли.',
+                    '🍇 Виноград на 80% состоит из воды — идеальный перекус в жаркий день!',
+                    '🌴 Слово «кокос» произошло от португальского «coco», что значит «обезьянья мордочка».',
+                    '✨ Предсказание от Кокоса: сегодня тебя ждет отличное настроение и приятный сюрприз!',
+                    '🌊 Предсказание от Ананаса: пора немного отдохнуть, будто ты лежишь на теплом пляже.'
+                ];
+                document.getElementById('fact-display').innerText = f[Math.floor(Math.random() * f.length)];
+            ">💬 Узнать секрет</button>
         </div>
 
-        <!-- ОБУСТРОЙСТВО ОСТРОВА -->
         <div class="island-section">
-            <h2>🏝️ Наш остров (Всего фруктов: <span id="total-fruits">0</span>)</h2>
+            <h2>🏝️ Наш остров (Всего фруктов: <span id="tot">0</span>)</h2>
             <div class="island-view" id="island-visual">🌴🏖️🌊</div>
             <div class="shop-grid">
                 <div class="shop-item">
                     <h3>🛌 Гамак</h3>
                     <p>Нужно 15 фруктов</p>
-                    <button class="shop-btn" id="buy-hammock" onclick="buyUpgrade('hammock', 15, '🛌')">Построить</button>
-                </div>
-                <div class="shop-item">
-                    <h3>🍹 Смузи-бар</h3>
-                    <p>Нужно 40 фруктов</p>
-                    <button class="shop-btn" id="buy-bar" onclick="buyUpgrade('bar', 40, '🍹')">Открыть</button>
-                </div>
-                <div class="shop-item">
-                    <h3>⛵ Яхта друзей</h3>
-                    <p>Нужно 100 фруктов</p>
-                    <button class="shop-btn" id="buy-yacht" onclick="buyUpgrade('yacht', 100, '⛵')">Спустить на воду</button>
-                </div>
-            </div>
-        </div>
+                    <button class="shop-btn" onclick="
+                        var n = parseInt(document.getElementById('tot').innerText);
+                        if (n >= 15 && !this.dataset.done) {
+                            this.dataset.done = '1';
+                            this.innerText = '✅ Построено';
+                            this.style.background = '#777';
+                            document.getElementById('island-visual').innerText += ' 🛌';
+                        } else if (!this.dataset.done) {
+                            alert('Нужно еще ' + (15 - n) + ' фруктов!');
 
-        <p>Посмотри, какие мы красивые:</p>
-        <div class="gallery">
-            <img src="https://unsplash.com" alt="Кокос">
-            <img src="https://unsplash.com" alt="Ананас">
-            <img src="https://unsplash.com" alt="Виноград">
-        </div>
-    </div>
-
-    <script>
-        var counts = {
-            coconut: parseInt(localStorage.getItem('coconutClicks')) || 0,
-            pineapple: parseInt(localStorage.getItem('pineappleClicks')) || 0,
-            grapes: parseInt(localStorage.getItem('grapesClicks')) || 0
-        };
-
-        var upgrades = JSON.parse(localStorage.getItem('islandUpgrades')) || {
-            hammock: false,
-            bar: false,
-            yacht: false
-        };
-
-        var facts = new Array(
-            "🥥 Кокос умеет плавать по океану месяцами и прорастать на новых островах!",
-            "🍍 Ананас растет не на пальме, а на невысоком колючем кусте прямо из земли.",
-            "🍇 Виноград на 80% состоит из воды — идеальный перекус в жаркий день!",
-            "🌴 Слово «кокос» произошло от португальского «coco», что значит «обезьянья мордочка».",
