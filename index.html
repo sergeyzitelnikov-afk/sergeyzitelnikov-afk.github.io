@@ -33,7 +33,7 @@
         }
         h2 {
             color: #fc0;
-            margin-top: 30px;
+            margin-top: 10px;
         }
         p {
             font-size: 1.1rem;
@@ -69,7 +69,7 @@
             cursor: pointer;
             box-shadow: 0 5px 0 #b38f00;
             transition: 0.1s;
-            margin: 10px 0;
+            margin: 15px 0 5px;
         }
         button.feed-btn:active, button.game-btn:active {
             box-shadow: 0 2px 0 #b38f00;
@@ -99,7 +99,6 @@
             display: block;
             margin: 0 auto;
             max-width: 100%;
-            cursor: none;
             touch-action: none;
         }
 
@@ -210,11 +209,11 @@
         const themeBtn = document.getElementById('theme-toggle');
         let currentTheme = 0;
         const themes = [
-            { bg: '#4a2e1b', text: '#f4e8d5' }, // Кокос
-            { bg: '#d4a017', text: '#2c1e05' }, // Ананас
-            { bg: '#4a235a', text: '#f5eef8' }, // Виноград
-            { bg: '#006994', text: '#e0f7fa' }, // Океан
-            { bg: '#2e7d32', text: '#e8f5e9' }  // Пальмы
+            { bg: '#4a2e1b', text: '#f4e8d5' },
+            { bg: '#d4a017', text: '#2c1e05' },
+            { bg: '#4a235a', text: '#f5eef8' },
+            { bg: '#006994', text: '#e0f7fa' },
+            { bg: '#2e7d32', text: '#e8f5e9' }
         ];
 
         themeBtn.addEventListener('click', () => {
@@ -257,8 +256,11 @@
                 if (gameRunning) e.preventDefault();
             }
         });
+
         window.addEventListener('keyup', (e) => {
-            if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') keys[e.key] = false;
+            if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+                keys[e.key] = false;
+            }
         });
 
         function moveBasketToPointer(clientX) {
@@ -279,5 +281,8 @@
                 moveBasketToPointer(e.touches[0].clientX);
             }
         }, { passive: false });
+
+        function clampBasket() {
+
 
 
