@@ -75,8 +75,6 @@
             box-shadow: 0 2px 0 #b38f00;
             transform: translateY(3px);
         }
-        
-        /* --- СТИЛИ ДЛЯ МИНИ-ИГРЫ --- */
         .game-section {
             margin: 35px 0;
             padding: 20px;
@@ -101,7 +99,6 @@
             max-width: 100%;
             touch-action: none;
         }
-
         img {
             width: 200px;
             height: 200px;
@@ -166,7 +163,6 @@
             </div>
         </div>
 
-        <!-- БЛОК МИНИ-ИГРЫ -->
         <div class="game-section">
             <h2>🌴 Мини-игра: Кокосопад! 🧺</h2>
             <p>Лови падающие кокосы и фрукты в корзинку, но остерегайся крабов 🦀!<br>Управление: <b>мышка</b>, <b>палец</b> или <b>стрелки ⬅️ ➡️</b>.</p>
@@ -176,7 +172,7 @@
                 <span>Жизни: <span id="game-lives">❤️❤️❤️</span></span>
             </div>
             <canvas id="gameCanvas" width="500" height="350"></canvas>
-            <button class="game-btn" id="start-game-btn">▶️ Начать игру</button>
+            <button class="game-btn" id="start-game-btn" onclick="startGame()">▶️ Начать игру</button>
         </div>
 
         <p>Посмотри, какие мы красивые:</p>
@@ -188,8 +184,7 @@
     </div>
 
     <script>
-        // --- СЧЕТЧИКИ ДЛЯ ВСЕХ ФРУКТОВ ---
-        const counts = {
+        var counts = {
             coconut: parseInt(localStorage.getItem('coconutClicks')) || 0,
             pineapple: parseInt(localStorage.getItem('pineappleClicks')) || 0,
             grapes: parseInt(localStorage.getItem('grapesClicks')) || 0
@@ -201,46 +196,44 @@
 
         function feedFruit(fruit) {
             counts[fruit]++;
-            document.getElementById(`count-${fruit}`).innerText = counts[fruit];
-            localStorage.setItem(`${fruit}Clicks`, counts[fruit]);
+            document.getElementById('count-' + fruit).innerText = counts[fruit];
+            localStorage.setItem(fruit + 'Clicks', counts[fruit]);
         }
 
-        // --- СКРИПТ ДЛЯ СМЕНЫ ТЕМЫ ---
-        const themeBtn = document.getElementById('theme-toggle');
-        let currentTheme = 0;
-        const themes = [
+        var themeBtn = document.getElementById('theme-toggle');
+        var currentTheme = 0;
+        var themes = new Array(
             { bg: '#4a2e1b', text: '#f4e8d5' },
             { bg: '#d4a017', text: '#2c1e05' },
             { bg: '#4a235a', text: '#f5eef8' },
             { bg: '#006994', text: '#e0f7fa' },
             { bg: '#2e7d32', text: '#e8f5e9' }
-        ];
+        );
 
-        themeBtn.addEventListener('click', () => {
+        themeBtn.addEventListener('click', function() {
             currentTheme = (currentTheme + 1) % themes.length;
             document.documentElement.style.setProperty('--bg-color', themes[currentTheme].bg);
             document.documentElement.style.setProperty('--text-color', themes[currentTheme].text);
         });
 
-        // --- ЛОГИКА МИНИ-ИГРЫ "КОКОСОПАД" ---
-        const canvas = document.getElementById('gameCanvas');
-        const ctx = canvas.getContext('2d');
-        const startBtn = document.getElementById('start-game-btn');
-        const scoreEl = document.getElementById('game-score');
-        const bestEl = document.getElementById('game-best');
-        const livesEl = document.getElementById('game-lives');
+        var canvas = document.getElementById('gameCanvas');
+        var ctx = canvas.getContext('2d');
+        var startBtn = document.getElementById('start-game-btn');
+        var scoreEl = document.getElementById('game-score');
+        var bestEl = document.getElementById('game-best');
+        var livesEl = document.getElementById('game-lives');
 
-        let bestScore = parseInt(localStorage.getItem('coconutGameBest')) || 0;
+        var bestScore = parseInt(localStorage.getItem('coconutGameBest')) || 0;
         bestEl.innerText = bestScore;
 
-        let gameRunning = false;
-        let score = 0;
-        let lives = 3;
-        let items = [];
-        let spawnTimer = 0;
-        let animationId;
+        var gameRunning = false;
+        var score = 0;
+        var lives = 3;
+        var items = new Array();
+        var spawnTimer = 0;
+        var animationId;
 
-        const basket = {
+        var basket = {
             x: canvas.width / 2 - 35,
             y: canvas.height - 45,
             width: 70,
@@ -248,41 +241,46 @@
             speed: 8
         };
 
-        const keys = { ArrowLeft: false, ArrowRight: false };
+        var keys = { ArrowLeft: false, ArrowRight: false };
 
-        window.addEventListener('keydown', (e) => {
+        window.addEventListener('keydown', function(e) {
             if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
                 keys[e.key] = true;
                 if (gameRunning) e.preventDefault();
             }
         });
 
-        window.addEventListener('keyup', (e) => {
+        window.addEventListener('keyup', function(e) {
             if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
                 keys[e.key] = false;
             }
         });
 
         function moveBasketToPointer(clientX) {
-            const rect = canvas.getBoundingClientRect();
-            const scaleX = canvas.width / rect.width;
-            const mouseX = (clientX - rect.left) * scaleX;
+            var rect = canvas.getBoundingClientRect();
+            var scaleX = canvas.width / rect.width;
+            var mouseX = (clientX - rect.left) * scaleX;
             basket.x = mouseX - basket.width / 2;
             clampBasket();
         }
 
-        canvas.addEventListener('mousemove', (e) => {
+        canvas.addEventListener('mousemove', function(e) {
             if (gameRunning) moveBasketToPointer(e.clientX);
         });
 
-        canvas.addEventListener('touchmove', (e) => {
+        canvas.addEventListener('touchmove', function(e) {
             if (gameRunning) {
                 e.preventDefault();
-                moveBasketToPointer(e.touches[0].clientX);
+                moveBasketToPointer(e.touches.item(0).clientX);
             }
         }, { passive: false });
 
         function clampBasket() {
+            if (basket.x < 0) basket.x = 0;
+            if (basket.x + basket.width > canvas.width) basket.x = canvas.width - basket.width;
+        }
+
+        function spawnItem() {
 
 
 
